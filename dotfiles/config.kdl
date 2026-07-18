@@ -1,7 +1,7 @@
 // Copyright (C) 2020-2026 Aditya Shakya <adi1090x@gmail.com>
 //
 // Niri configuration file for Archcraft
-// Niri Version: 25.08
+// Niri Version: 26.04
 
 // This config is in the KDL format: https://kdl.dev
 // "/-" comments out the following node.
@@ -94,6 +94,7 @@ input {
     tablet {
         //off
         //map-to-output         "eDP-1"
+        //map-to-focused-output
         //left-handed           
         //calibration-matrix    1.0 0.0 0.0 0.0 1.0 0.0
     }
@@ -131,8 +132,23 @@ input {
     position              x=0 y=0
     variable-refresh-rate
     focus-at-startup
-    background-color "#1b202f"
     backdrop-color "#252b3f"
+
+    hot-corners {
+        //off
+        //top-left
+        //top-right
+        //bottom-left
+        //bottom-right
+    }
+
+    layout {
+	    background-color "#1b202f"
+    }
+
+    // Custom modes. Caution: may damage your display.
+    //mode custom=true "1920x1080@100"
+    //modeline 173.00  1920 2048 2248 2576  1080 1083 1088 1120 "-hsync" "+vsync"
 }
 
 /-output "HDMI-A-1" {
@@ -143,8 +159,11 @@ input {
     position              x=1920 y=0
     variable-refresh-rate on-demand=true
     focus-at-startup
-    background-color "#1b202f"
     backdrop-color "#252b3f"
+
+    layout {
+	    background-color "#1b202f"
+    }
 }
 
 // ---------------------------------------------------------------
@@ -181,6 +200,7 @@ layout {
 
     focus-ring {
         // off
+        on
         width 4
         //-FR-AC
         active-color "#c574dd"
@@ -229,6 +249,7 @@ layout {
 
     tab-indicator {
         //off
+        on
         hide-when-single-tab
         place-within-column
         gap 8
@@ -255,6 +276,7 @@ layout {
 
     insert-hint {
         //off
+        on
 
         //-IH-CS
         //color "#c574dd80"
@@ -337,6 +359,14 @@ hotkey-overlay {
 
 config-notification {
     //disable-failed
+}
+
+blur {
+    off
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
 }
 
 // ---------------------------------------------------------------
@@ -438,6 +468,16 @@ window-rule {
     open-floating true
 }
 
+// Blur Alacritty terminal if opacity is applied
+window-rule {
+    match app-id="^Alacritty$"
+
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 // Open alacritty-float window as floating with 480×270 size.
 window-rule {
     match app-id=r#"alacritty-float$"#
@@ -497,6 +537,7 @@ window-rule {
 window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
+    open-maximized-to-edges false
 }
 
 // ---------------------------------------------------------------
@@ -574,6 +615,7 @@ gestures {
     hot-corners {
         //off
         top-left
+        bottom-right
     }
 }
 
@@ -671,7 +713,7 @@ binds {
     Alt+F1 hotkey-overlay-title="Run application launcher"     { spawn "~/.config/niri/scripts/rofi_launcher"; }
     Alt+F2 hotkey-overlay-title="Run command runner"           { spawn "~/.config/niri/scripts/rofi_runner"; }
     Mod+R  hotkey-overlay-title="Run apps as root rofi applet" { spawn "~/.config/niri/scripts/rofi_asroot"; }
-    Mod+M  hotkey-overlay-title="Run music rofi applet"        { spawn "~/.config/niri/scripts/rofi_music"; }
+    Mod+M  hotkey-overlay-title="Run music rofi applet"        { spawn "~/.config/niri/scripts/rofi_spotify"; }
     Mod+N  hotkey-overlay-title="Run nerwork-menu rofi applet" { spawn "~/.config/niri/scripts/rofi_network"; }
     Mod+B  hotkey-overlay-title="Run bluetooth rofi applet"    { spawn "~/.config/niri/scripts/rofi_bluetooth"; }
     Mod+X  hotkey-overlay-title="Run powermenu rofi applet"    { spawn "~/.config/niri/scripts/rofi_powermenu"; }

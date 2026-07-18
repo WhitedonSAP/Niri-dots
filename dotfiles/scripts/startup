@@ -1,37 +1,51 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 ## Copyright (C) 2020-2026 Aditya Shakya <adi1090x@gmail.com>
 ##
-## Autostart Programs
+## Autostart Programs ---------------------------------------
 
-# Kill already running process
-_ps=(waybar mako)
-for _prs in "${_ps[@]}"; do
-	if [[ `pidof ${_prs}` ]]; then
-		killall -9 ${_prs}
+## Helpers
+run() {
+	if ! pgrep -x "$1" >/dev/null 2>&1; then
+		"$@" &
 	fi
-done
+}
 
-# Set wallpaper
-~/.config/niri/scripts/wallpaper &
+run_bg() {
+	("$@" >/dev/null 2>&1 &)
+}
 
-# Apply themes
-~/.config/niri/scripts/gtkthemes &
+restart() {
+	local proc="$1"
+	shift
 
-# Lauch notification daemon (mako)
-~/.config/niri/scripts/notifications &
+	if pgrep -x "$proc" >/dev/null 2>&1; then
+		pkill -TERM -x "$proc"
+		while pgrep -x "$proc" >/dev/null 2>&1; do
+			sleep 0.1
+		done
+	fi
 
-# Lauch statusbar (waybar)
-~/.config/niri/scripts/statusbar &
+	"$@" >/dev/null 2>&1 &
+}
 
-# Start network manager applet
-nm-applet --indicator &
+## Core UI Elements
+restart waybar ~/.config/niri/scripts/statusbar
+restart mako   ~/.config/niri/scripts/notifications
 
-# Start mpd
-exec mpd &
+## Theming & Wallpaper
+run_bg ~/.config/niri/scripts/wallpaper
+run_bg ~/.config/niri/scripts/gtkthemes
 
-# Polkit agent
-sleep 2
+## Applets & Services
+run nm-applet --indicator
+run mpd
+
+## Polkit
+#run /usr/lib/xfce-polkit/xfce-polkit
 if [[ ! `pidof xfce-polkit` ]]; then
 	/usr/lib/xfce-polkit/xfce-polkit &
 fi
+
+exit 0
