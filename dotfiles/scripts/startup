@@ -39,6 +39,7 @@ run_bg ~/.config/niri/scripts/wallpaper
 run_bg ~/.config/niri/scripts/gtkthemes
 
 ## Applets & Services
+#run hypridle --config ~/.config/niri/hypridle.conf
 run nm-applet --indicator
 run mpd
 

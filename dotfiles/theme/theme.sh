@@ -365,6 +365,10 @@ apply_gtk() {
 		-e "s|FONT=.*|FONT='$gtk_font'|g" \
 		-e "s|CURSOR=.*|CURSOR='$cursor_theme'|g"
 
+	# set color scheme for gnome apps
+	gsettings set org.gnome.desktop.interface color-scheme "'$gtk_colors'"
+	gsettings set org.x.apps.portal color-scheme "'$gtk_colors'"
+
 	run_bg bash "$DIR/scripts/gtkthemes"
 }
 

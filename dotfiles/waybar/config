@@ -21,6 +21,8 @@
     "margin-right": 0, 				// Space to the right of the bar
     "fixed-center": true, 			// Center modules position
     "ipc": true, 					// Control waybar with `swaymsg bar` commands
+    "reload_style_on_change": true, // Reload changes
+
     //-- Type:1
     "modules-left": [ "custom/menu", "custom/sep", "cpu", "memory", "disk" ],
     //"modules-center": [ "mpd", "custom/sep", "custom/themes", "idle_inhibitor", "custom/lightmode", "tray" ],

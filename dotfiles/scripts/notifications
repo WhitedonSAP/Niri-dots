@@ -6,6 +6,4 @@
 
 CONFIG="$HOME/.config/niri/mako/config"
 
-if [[ ! `pidof mako` ]]; then
-	mako --config ${CONFIG}
-fi
+exec mako --config ${CONFIG}

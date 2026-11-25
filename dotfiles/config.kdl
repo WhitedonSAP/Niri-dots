@@ -456,13 +456,19 @@ window-rule {
     match app-id=r#"gpicview$"#
     match app-id=r#"gimp$"#
     match app-id=r#"MPlayer$"#
+    match app-id=r#"catfish$"#
     match app-id=r#"VirtualBox Manager$"#
     match app-id=r#"Qemu-system-x86_64$"#
     match app-id=r#"wlogout$"#
+    match app-id=r#"io.archcraft.Welcome$"#
+    match app-id=r#"io.archcraft.Help$"#
+    match app-id=r#"io.calamares.calamares$"#
 
     match title="^Picture-in-Picture$"
     match title="^Archcraft Installer$"
     match title="^About$"
+    match app-id=r#"^thunar$"# title="^File Operation Progress$"
+    match app-id=r#"^thunar$"# title="^Confirm to replace files$"
     match app-id=r#"^thunar$"# title="^Rename.*$"
 
     open-floating true

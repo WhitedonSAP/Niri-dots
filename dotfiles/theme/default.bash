@@ -32,6 +32,7 @@ gtk_theme='Sweet-Dark'
 gtk_icons='Glassy'
 gtk_font='Noto Sans 9'
 cursor_theme='Sweet'
+gtk_colors='prefer-dark'
 
 # Geany
 geany_colors='keyboards.conf'

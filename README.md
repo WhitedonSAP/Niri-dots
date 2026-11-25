@@ -2,6 +2,10 @@
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+❝ This is NOT a part of ᴀʀᴄʜᴄʀᴀғᴛ ᴘʀɪᴍᴇ and ᴀʀᴄʜᴄʀᴀғᴛ ᴡsᴇ ISOs ❞
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 🔗 https://wiki.archcraft.io/docs/wayland-compositors/niri
 
 📕 Documentation ➤ Visit the link above for complete documentation including Installation, Configuration Structure, Keybindings, Screenshots, FAQs and more.

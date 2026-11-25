@@ -86,10 +86,11 @@
            
 	// waybar-custom
     "custom/themes": {
-        "format": "",
-        "tooltip": false,
-        "on-click": "$HOME/.config/niri/theme/theme.sh --pywal",
-        "on-click-right": "$HOME/.config/niri/theme/theme.sh --default",
+         "format": "",
+         "tooltip": true,
+         "tooltip-format": "Left click to apply random theme.\n\nRight click to set default theme.",
+         "on-click": "$HOME/.config/niri/theme/theme.sh --pywal",
+         "on-click-right": "$HOME/.config/niri/theme/theme.sh --default",
     },
 
     "custom/menu": {
@@ -110,7 +111,8 @@
          "exec": "$HOME/.config/niri/waybar/lightmode",
          "interval": 1,
          "format": "{}",
-         "tooltip": false,
+         "tooltip": true,
+         "tooltip-format": "Left click to switch to 'Light Mode'.\n\nRight click to switch back to 'Default Mode'.",
          "on-click": "$HOME/.config/niri/waybar/lightmode --toggle",
     },
 
@@ -179,10 +181,10 @@
         "format-linked": " {ifname} (No IP)",
         "format-disconnected": "󰤭 Disconnected",
         "format-disabled": "󰤭 Disabled",
-        //"format-alt": " {bandwidthUpBits} |  {bandwidthDownBits}",
+        "format-alt": " {bandwidthUpBits} |  {bandwidthDownBits}",
         "tooltip-format": " {ifname} via {gwaddr}",
         //"on-click": "[[ ! `pidof nm-connection-editor` ]] && nm-connection-editor || pkill nm-connection-e",
-        "on-click": "~/.config/niri/scripts/rofi_network",
+        "on-click-right": "~/.config/niri/scripts/rofi_network",
     },
 
 	// waybar-pulseaudio
